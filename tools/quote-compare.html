@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>片付け・遺品整理の見積もり比較シート（最大3社）｜実家じまいの段取りナビ</title>
+<meta name="description" content="実家の片付け・遺品整理・不用品回収の見積もりを最大3社分入力して、合計金額と内訳の抜け（処分費、追加料金の条件、許可の確認など）を並べて比べる無料ツール。">
+<link rel="stylesheet" href="../css/site.css"><link rel="canonical" href="https://magonoteinnovation-ctrl.github.io/jikka-navi/tools/quote-compare.html"><meta property="og:type" content="website"><meta property="og:title" content="片付け・遺品整理の見積もり比較シート（最大3社）｜実家じまいの段取りナビ"><meta property="og:description" content="実家の片付け・遺品整理・不用品回収の見積もりを最大3社分入力して、合計金額と内訳の抜け（処分費、追加料金の条件、許可の確認など）を並べて比べる無料ツール。"><meta property="og:url" content="https://magonoteinnovation-ctrl.github.io/jikka-navi/tools/quote-compare.html"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "片付け・遺品整理の見積もり比較シート（最大3社）", "url": "https://magonoteinnovation-ctrl.github.io/jikka-navi/tools/quote-compare.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "株式会社まごの手INNOVATION"}}</script><script src="../js/analytics.js" defer></script></head><body>
+<header><div class="wrap"><a class="brand" href="../">実家じまいの段取りナビ</a></div></header>
+<main class="wrap"><p class="small back"><a href="../">← トップへ</a>｜<a href="deadlines.html">手続きの期限カレンダー</a></p>
+<h1>片付け見積もりの比較シート</h1>
+<p class="lead">見積書を見ながら、各社の金額と「書いてあるか」を入力してください。安さだけでなく、あとから追加料金が出やすい項目の抜けを確認できます。入力内容はこの画面の中だけで計算し、どこにも送信しません。</p>
+<div class="card" style="overflow-x:auto">
+<table id="t"><tr><th>項目</th><th>A社</th><th>B社</th><th>C社</th></tr></table>
+<button id="go">比べる</button>
+</div>
+<div id="out"></div>
+<h2>確認のポイント</h2>
+<ul>
+<li>家庭のごみ（一般廃棄物）の収集運搬には、市区町村の許可や委託が必要です。許可の有無と、許可業者への委託の形を確認しましょう（<a href="https://www.env.go.jp/recycle/kaden/tv-recycle/qa.html" target="_blank" rel="noopener">環境省</a>）。</li>
+<li>エアコン・テレビ・冷蔵庫・洗濯機は家電リサイクル法の対象で、リサイクル料金と運搬料金が別にかかります。</li>
+<li>「当日の追加料金なし」の条件（荷物量が増えた場合など）が書面にあるかを確認しましょう。</li>
+</ul>
+<div class="card cta"><b>実家の片付け・不用品回収を相談したいとき</b><br><span class="small">運営する株式会社まごの手INNOVATION（便利屋）でもご相談を受け付けています。対応エリア・料金は<a href="https://magonote-innovation.wixsite.com/benriya?utm_source=jikka-navi&amp;utm_medium=referral&amp;utm_campaign=quote-compare" target="_blank" rel="noopener">公式サイト</a>でご確認ください。見積もりは無料で、ほかの会社と比べていただいてかまいません。</span></div></main>
+<script>
+var rows=[['amount','見積金額（税込・円）','num'],['work','作業費・人件費の内訳がある','chk'],['disposal','処分費（廃棄物）の扱いが書いてある','chk'],['recycle','家電リサイクル料金の扱いが書いてある','chk'],['extra','追加料金が出る条件が書いてある','chk'],['license','一般廃棄物の許可（または許可業者への委託）を確認できた','chk'],['buyback','買取がある場合、買取額が別に書いてある','chk'],['cancel','キャンセル料・支払方法が書いてある','chk']];
+var t=document.getElementById('t');
+rows.forEach(function(r){var tr='<tr><td>'+r[1]+'</td>';['a','b','c'].forEach(function(c){tr+=r[2]=='num'?'<td><input type="number" min="0" id="'+r[0]+c+'" style="max-width:130px"></td>':'<td style="text-align:center"><input type="checkbox" id="'+r[0]+c+'"></td>';});t.insertAdjacentHTML('beforeend',tr+'</tr>');});
+document.getElementById('go').onclick=function(){
+ var res=[];['a','b','c'].forEach(function(c,i){var v=document.getElementById('amount'+c).value;if(v==='')return;var miss=[];rows.slice(1).forEach(function(r){if(!document.getElementById(r[0]+c).checked)miss.push(r[1]);});res.push({n:'ABC'[i]+'社',v:+v,miss:miss});});
+ var o=document.getElementById('out');if(!res.length){o.innerHTML='<p class="warn">少なくとも1社の金額を入力してください。</p>';return;}
+ var min=Math.min.apply(null,res.map(function(x){return x.v;}));
+ var h='<table class="stack"><tr><th>会社</th><th>金額</th><th>確認できていない項目</th></tr>';
+ res.forEach(function(x){h+='<tr><td>'+x.n+'</td><td class="due">'+x.v.toLocaleString()+'円'+(x.v===min&&res.length>1?' <span class="ok">最安</span>':'')+'</td><td class="small">'+(x.miss.length?'<span class="warn">'+x.miss.length+'件</span>：'+x.miss.join('／'):'<span class="ok">すべて確認済み</span>')+'</td></tr>';});
+ o.innerHTML=h+'</table><p class="note">確認できていない項目は、契約前に業者へ質問し、書面（見積書・契約書）に書いてもらいましょう。</p>';
+};
+</script>
+<footer><div class="wrap">運営：株式会社まごの手INNOVATION（便利屋・片付け）｜<a href="../privacy.html">プライバシーポリシー</a>｜掲載情報は公的機関の公開情報をもとにしています。個別の判断は専門家（司法書士・税理士・弁護士）や窓口にご確認ください。</div></footer></body></html>

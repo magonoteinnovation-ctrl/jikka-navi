@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://magonoteinnovation-ctrl.github.io/jikka-navi/sitemap.xml

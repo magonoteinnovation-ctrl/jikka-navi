@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>実家じまい、何から始める？やること診断（無料）｜実家じまいの段取りナビ</title>
+<meta name="description" content="親の状況・家をどうするか・荷物の量・お墓の有無の4問に答えると、実家じまいでやることを順番に一覧にする無料の診断ツール。期限のある手続きと、業者に頼む前の確認点を公的機関の情報へのリンクつきで表示します。">
+<link rel="stylesheet" href="../css/site.css"><link rel="canonical" href="https://magonoteinnovation-ctrl.github.io/jikka-navi/tools/start.html"><meta property="og:type" content="website"><meta property="og:title" content="実家じまい、何から始める？やること診断（無料）｜実家じまいの段取りナビ"><meta property="og:description" content="4問に答えると、実家じまいでやることを順番に一覧にする無料の診断ツール。期限のある手続きと業者に頼む前の確認点を表示します。"><meta property="og:url" content="https://magonoteinnovation-ctrl.github.io/jikka-navi/tools/start.html"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "実家じまい やること診断", "url": "https://magonoteinnovation-ctrl.github.io/jikka-navi/tools/start.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "株式会社まごの手INNOVATION"}}</script><script src="../js/analytics.js" defer></script></head><body>
+<header><div class="wrap"><a class="brand" href="../">実家じまいの段取りナビ</a></div></header>
+<main class="wrap"><p class="small back"><a href="../">← トップへ</a>｜<a href="deadlines.html">手続きの期限カレンダー</a>｜<a href="quote-compare.html">見積もり比較シート</a></p>
+<h1>実家じまい やること診断</h1>
+<p class="lead">4つの質問に答えると、あなたの場合にやることを順番に並べます。回答はこの画面の中だけで使い、どこにも送信しません。</p>
+<form id="q" class="card">
+<fieldset><legend>1. 親の状況は？</legend>
+<label><input type="radio" name="parent" value="dead" checked> 亡くなった（相続が始まっている）</label>
+<label><input type="radio" name="parent" value="alive"> 存命（施設に入った・同居を始めたなど）</label></fieldset>
+<fieldset><legend>2. 家はどうする予定？</legend>
+<label><input type="radio" name="house" value="sell"> 売る</label>
+<label><input type="radio" name="house" value="demolish"> 解体する</label>
+<label><input type="radio" name="house" value="keep"> 残す（住む・貸す・しばらく置く）</label>
+<label><input type="radio" name="house" value="undecided" checked> まだ決めていない</label></fieldset>
+<fieldset><legend>3. 家の中の荷物は？</legend>
+<label><input type="radio" name="stuff" value="small"> 少ない（自分たちで運べる）</label>
+<label><input type="radio" name="stuff" value="large" checked> 多い（1部屋以上・家全体）</label></fieldset>
+<fieldset><legend>4. お墓は？</legend>
+<label><input type="radio" name="grave" value="close"> 墓じまい・お墓の引っ越しを考えている</label>
+<label><input type="radio" name="grave" value="none" checked> 予定はない・お墓はない</label></fieldset>
+<button type="submit">やることを表示</button>
+</form>
+<div id="out" aria-live="polite"></div>
+<h2>この診断について</h2>
+<ul>
+<li>手続きの名前と窓口は、法務省・国土交通省・国民生活センター・自治体などの公開情報をもとにしています。期限の日付は<a href="deadlines.html">期限カレンダー</a>で、ご自分の日付を入れて確認してください。</li>
+<li>相続や税金の判断は、家族の状況で変わります。迷ったときは司法書士・税理士・弁護士や、市区町村の窓口にご相談ください。</li>
+</ul>
+</main>
+<script src="../js/start.js"></script>
+<script>
+if(JikkaStart.PARTNERS.length){var pr=document.createElement('p');pr.className='small pr';pr.textContent='本ページはプロモーション（広告）を含みます。';var m=document.querySelector('main');m.insertBefore(pr,m.firstChild);}
+document.getElementById('q').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=new FormData(e.target),a={};['parent','house','stuff','grave'].forEach(function(k){a[k]=f.get(k);});
+  var steps=JikkaStart.plan(a),h='<h2>あなたの場合にやること（'+steps.length+'件）</h2><ol class="steps">';
+  steps.forEach(function(s){
+    h+='<li class="card"><b>'+s.t+'</b><br><span class="small">'+s.d+'</span>';
+    (s.links||[]).forEach(function(l){h+='<br><a href="'+l[1]+'"'+(/^http/.test(l[1])?' target="_blank" rel="noopener"':'')+'>'+l[0]+'</a>';});
+    h+='</li>';
+  });
+  h+='</ol>';
+  var p=JikkaStart.partners(a);
+  if(p.length){h+='<h2>比較・一括見積もりのサービス <span class="small">（PR：当サイトは紹介料を受け取ることがあります）</span></h2><ul>';
+    p.forEach(function(x){h+='<li><a href="'+x.url+'" target="_blank" rel="noopener sponsored">'+x.name+'</a>：'+x.note+'</li>';});h+='</ul>';}
+  var o=document.getElementById('out');o.innerHTML=h;o.scrollIntoView({behavior:'smooth'});
+});
+</script>
+<footer><div class="wrap">運営：株式会社まごの手INNOVATION（便利屋・片付け）｜<a href="../privacy.html">プライバシーポリシー</a>｜掲載情報は公的機関の公開情報をもとにしています。個別の判断は専門家（司法書士・税理士・弁護士）や窓口にご確認ください。</div></footer></body></html>

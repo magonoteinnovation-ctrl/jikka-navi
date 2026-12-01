@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>実家じまい・相続の手続き期限カレンダー（相続放棄・準確定申告・相続登記）｜実家じまいの段取りナビ</title>
+<meta name="description" content="亡くなったことを知った日を入れるだけで、相続放棄（3か月）、準確定申告（4か月）、相続登記（3年）、空き家の3,000万円特別控除の期限を日付で表示する無料ツール。">
+<link rel="stylesheet" href="../css/site.css"><link rel="canonical" href="https://magonoteinnovation-ctrl.github.io/jikka-navi/tools/deadlines.html"><meta property="og:type" content="website"><meta property="og:title" content="実家じまい・相続の手続き期限カレンダー（相続放棄・準確定申告・相続登記）｜実家じまいの段取りナビ"><meta property="og:description" content="亡くなったことを知った日を入れるだけで、相続放棄（3か月）、準確定申告（4か月）、相続登記（3年）、空き家の3,000万円特別控除の期限を日付で表示する無料ツール。"><meta property="og:url" content="https://magonoteinnovation-ctrl.github.io/jikka-navi/tools/deadlines.html"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "実家じまい・相続の手続き期限カレンダー（相続放棄・準確定申告・相続登記）", "url": "https://magonoteinnovation-ctrl.github.io/jikka-navi/tools/deadlines.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "株式会社まごの手INNOVATION"}}</script><script src="../js/analytics.js" defer></script></head><body>
+<header><div class="wrap"><a class="brand" href="../">実家じまいの段取りナビ</a></div></header>
+<main class="wrap"><p class="small back"><a href="../">← トップへ</a>｜<a href="quote-compare.html">見積もり比較シート</a></p>
+<h1>手続きの期限カレンダー</h1>
+<p class="lead">「相続の開始（亡くなったこと）を知った日」を入れると、法律で期限が決まっている主な手続きを、期限の近い順に並べます。</p>
+<div class="card">
+<label for="known">亡くなったことを知った日</label><input type="date" id="known">
+<label for="death">亡くなった日（空き家の特例の計算に使います）</label><input type="date" id="death">
+<label><input type="checkbox" id="re"> 土地・建物を相続する（または可能性がある）</label>
+<label><input type="checkbox" id="ak"> 亡くなった方が一人で住んでいた家を、売るかもしれない</label>
+<button id="go">期限を表示する</button>
+</div>
+<div id="out"></div>
+<p class="note">表示は法律の定めにもとづく目安です。期間の計算（初日を数えない・応当日がない月は月末など）を反映していますが、祝日や個別の事情（熟慮期間の延長、正当な理由など）は反映していません。必ず出典と窓口でご確認ください。相続税の申告など、ここにない手続きもあります。</p>
+<div class="card cta"><b>実家の片付け・不用品回収を相談したいとき</b><br><span class="small">運営する株式会社まごの手INNOVATION（便利屋）でもご相談を受け付けています。対応エリア・料金は<a href="https://magonote-innovation.wixsite.com/benriya?utm_source=jikka-navi&amp;utm_medium=referral&amp;utm_campaign=deadlines" target="_blank" rel="noopener">公式サイト</a>でご確認ください。見積もりは無料で、ほかの会社と比べていただいてかまいません。</span></div></main>
+<script src="../js/deadlines.js"></script>
+<script>
+function p(v){if(!v)return null;var a=v.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
+document.getElementById('go').onclick=function(){
+ var k=p(document.getElementById('known').value),d=p(document.getElementById('death').value)||k,o=document.getElementById('out');
+ if(!k){o.innerHTML='<p class="warn">知った日を入力してください。</p>';return;}
+ var items=JikkaDeadlines.compute(k,{realEstate:document.getElementById('re').checked,vacantHome:document.getElementById('ak').checked,deathDate:d});
+ var today=new Date();today.setHours(0,0,0,0);
+ var h='<table class="stack"><tr><th>期限（目安）</th><th>手続き</th><th>決まり・出典</th></tr>';
+ items.forEach(function(x){var left=Math.round((x.due-today)/864e5);var s=left<0?'<span class="warn">期限を過ぎています</span>':(left<=30?'<span class="warn">あと'+left+'日</span>':'あと'+left+'日');
+  h+='<tr><td class="due">'+JikkaDeadlines.fmt(x.due)+'<br>'+s+'</td><td>'+x.title+'</td><td class="small">'+x.rule+' <a href="'+x.src+'" target="_blank" rel="noopener">'+x.srcName+'</a></td></tr>';});
+ o.innerHTML=h+'</table>';
+};
+</script>
+<footer><div class="wrap">運営：株式会社まごの手INNOVATION（便利屋・片付け）｜<a href="../privacy.html">プライバシーポリシー</a>｜掲載情報は公的機関の公開情報をもとにしています。個別の判断は専門家（司法書士・税理士・弁護士）や窓口にご確認ください。</div></footer></body></html>
